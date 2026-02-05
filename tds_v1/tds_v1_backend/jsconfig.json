@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "target": "ES6",
+    "experimentalDecorators": true,
+    "esModuleInterop": true,
+    "baseUrl": "src",
+    "module": "CommonJS",
+    "typeRoots": ["node_modules/@types"],
+    "types": ["node", "range-parser", "send"]
+  },
+  "include": ["src/**/*", "migrations/20230614064815-user.js"],
+  "exclude": ["node_modules", "dist"]
+}

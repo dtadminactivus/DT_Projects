@@ -1,0 +1,77 @@
+model Invoice {
+  id                      String     @id @default(uuid())
+  created_at              DateTime   @default(now())
+  created_by              Int
+  file_name               String
+  total                   Float
+  sgst_percentage         Int
+  cgst_percentage         Int
+  igst_percentage         Int
+  total_gst_amount        Float?
+  client_id               String
+  architect_id            String
+  vendor_id               String
+  is_partial_invoice         Boolean    @default(false)
+  partial_status           Int?
+  original_invoice_reference String?
+  status                  InvoiceStatus @default(PENDING_APPROVAL)
+
+  items     InvoiceItem[]
+  client    Person     @relation("ClientRelation", fields: [client_id], references: [id])
+  architect Person     @relation("ArchitectRelation", fields: [architect_id], references: [id])
+  vendor    Vendor     @relation("VendorRelation", fields: [vendor_id], references: [id])
+  user      User       @relation("UserInvoice", fields: [created_by], references: [id])
+
+  @@index([client_id])
+  @@index([architect_id])
+  @@index([file_name])
+  @@index([created_by])
+}
+
+enum InvoiceStatus {
+  PENDING_APPROVAL
+  APPROVED
+  CLOSED
+}
+
+model InvoiceItem {
+  id           String   @id @default(uuid())
+  created_at   DateTime @default(now())
+  invoice_id      String
+  product_id   String
+  product_name String
+  price        Float
+  unit         String
+  quantity     Float
+  total        Float
+  invoice         Invoice     @relation(fields: [invoice_id], references: [id])
+
+  @@index([invoice_id])
+  @@index([product_id])
+}
+
+model Product {
+  file_name  String   @id @unique
+  created_at DateTime @default(now())
+  created_by Int
+
+  inventoryEntries ProductInventory[]
+
+  user User @relation("UserProducts", fields: [created_by], references: [id])
+}
+
+model ProductInventory {
+  id                 String @id @default(uuid())
+  product_id         String
+  product_name       String
+  price              Float
+  unit               String
+  original_quantity  Float
+  remaining_quantity Float
+
+  file_name String
+
+  product Product @relation(fields: [file_name], references: [file_name])
+
+  @@index([product_name])
+}

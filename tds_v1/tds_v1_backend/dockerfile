@@ -1,0 +1,25 @@
+FROM node:18.18.0-alpine3.17
+
+WORKDIR /app
+
+COPY package.json ./
+
+RUN mkdir -p /app/node_modules
+
+RUN chown -R node /app/node_modules
+
+RUN npm install
+
+RUN mkdir -p /app/dist
+
+RUN chown -R node /app/dist
+
+COPY --chown=node:node . .
+
+USER node
+
+RUN npm run build
+
+EXPOSE 3001
+
+CMD [ "npm", "run" ,"start"]
