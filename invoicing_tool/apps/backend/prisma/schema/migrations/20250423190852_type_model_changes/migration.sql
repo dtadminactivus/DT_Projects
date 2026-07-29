@@ -1,6 +1,0 @@
--- AlterTable
-ALTER TABLE "BillItem" ALTER COLUMN "quantity" SET DATA TYPE DOUBLE PRECISION;
-
--- AlterTable
-ALTER TABLE "ProductInventory" ALTER COLUMN "original_quantity" SET DATA TYPE DOUBLE PRECISION,
-ALTER COLUMN "remaining_quantity" SET DATA TYPE DOUBLE PRECISION;
